@@ -1,4 +1,3 @@
-
 const express = require("express");
 const dotenv = require("dotenv");
 const cors = require("cors");
@@ -38,17 +37,22 @@ app.get("/api/health", (req, res) => {
 });
 
 
-
 // Server configuration
 const PORT = process.env.PORT || 5000;
 
 // Start server after database connection
 const startServer = async () => {
-    await connectDB();
+    try {
+        await connectDB();
 
-    app.listen(PORT, () => {
-        console.log(`ECHELON server running on port ${PORT}`);
-    });
+        app.listen(PORT, () => {
+            console.log(`ECHELON server running on port ${PORT}`);
+        });
+
+    } catch (error) {
+        console.error("Failed to start ECHELON server:", error.message);
+        process.exit(1);
+    }
 };
 
 startServer();

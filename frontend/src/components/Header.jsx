@@ -55,7 +55,7 @@ function Header() {
           className="flex items-center"
         >
           <img
-            src="/Assets/images/Echelon-logo.png"
+            src="/images/Echelon-logo.png"
             alt="Echelon CAE Services Pvt. Ltd."
             className="h-12 w-auto object-contain"
           />
