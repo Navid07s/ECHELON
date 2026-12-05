@@ -10,6 +10,10 @@ const siteSettingsRoutes = require("./routes/siteSettingsRoutes");
 
 // Load environment variables
 // Validate JWT configuration before starting the application
+// Load environment variables
+dotenv.config();
+
+// Validate JWT configuration before starting the application
 if (!process.env.JWT_SECRET || process.env.JWT_SECRET.trim().length < 32) {
     console.error(
         "Startup failed: JWT_SECRET must be set and contain at least 32 characters."
